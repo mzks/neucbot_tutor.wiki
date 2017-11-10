@@ -15,22 +15,27 @@ NeuCBOT tutorial
 Mizukoshi Keita  Osaka Univ.  @Waseda Univ.
 ### (α,n) interaction
 中性子の生成源
-自発核分裂: Cf, U など
-核破砕
-(α,n)反応 ←今回はこの計算方法
+* 自発核分裂: Cf, U など
+* 核破砕
+* (α,n)反応 ←今回はこの計算方法
+
+
 (α,n)反応の断面積は非常に小さいので,Geant4などの モンテカルロを使って計算することは困難
 ### (α,n) calculation toolkit
-SOURCES-4Cが業界標準だった
-エネルギー領域が狭い(0 - 5 MeV)
-データが更新されていない
-高価
+* SOURCES-4Cが業界標準だった
+* エネルギー領域が狭い(0 - 5 MeV)
+* データが更新されていない
+* 高価
+
+
 “NeuCBOT”をもちいて計算しよう!
 ### NeuCBOT
-最新の(α,n) 計算ツール
-前述のSOURCESの欠点をすべて解決.
-Database: TALYS
-UI: python + GitHub ←手軽に使える！
+* 最新の(α,n) 計算ツール
+* 前述のSOURCESの欠点をすべて解決.
+* Database: TALYS
+* UI: python + GitHub ←手軽に使える！
 ### Requirement
+```
 >python --version
 Python 2.7.10
 
@@ -46,8 +51,10 @@ git version 2.13.4
   | From tag v6-10-08, 16 October 2017                         |
   | Try '.help', '.demo', '.license', '.credits', '.quit'/'.q' |
    ————————————————————————————————————————————————————————————
-#全部入ってさえいればOK.
+```
+全部入ってさえいればOK.
 ### Install
+```
 >git clone https://github.com/shawest/neucbot.git
 Cloning into 'neucbot'...
 remote: Counting objects: 338, done.
@@ -60,7 +67,9 @@ Resolving deltas: 100% (121/121), done.
 >ls                                                                                                                                                 
 AlphaLists/	Chains/		Data/		License.txt	
 Materials/	README.md	Scripts/	neucbot.py*
+```
 ### Help  (execute without  option)
+```
 >./neucbot.py                                                                                                                                       
 No alpha list or chain specified
 No target material specified
@@ -74,22 +83,24 @@ You may also specify a step size to for integrating the alphas as they slow down
 	-t (to run TALYS for reactions not in libraries)
 	-d (download isotopic data for isotopes missing from database)
 	-o [output file name]
-
+```
 ### Run
+```
 >./neucbot.py -l AlphaLists/Rn220Alphas.dat -m Materials/Acrylic.dat -o test1                                                                       
 load alpha list AlphaLists/Rn220Alphas.dat
 load target material Materials/Acrylic.dat
 Printing output to test1
 Running alphas:
 [============================================================] 100%
-
-#動くけど中身はからっぽ
+```
+動くけど中身はからっぽ
 ### Download database
 -t and -d などの自動ダウンロードの オプションは環境によってはうまく動かない.
 自分でダウンロードすれば解決.
 これもGitHub上に用意してある.
 ### Download isotope data yourself using GitHub
-# Fe data Download
+例:Fe data Download
+```
 >pwd                                                                                                                                                
 /hoge/hoge/neucbot
 
@@ -104,9 +115,10 @@ Unpacking objects: 100% (3/3), done.
 >tar xzf fe/Fe.tar.gz                                                                                                                               
 >ls Fe                                                                                                                                              
 Fe54/		Fe56/		Fe57/		Fe58/
-
+```
 
 ### Use chain
+```
 >cd /hoge/hoge/neucbot
 
 >echo fe 0 100 > Materials/Iron.dat                                                                                                                 
@@ -121,8 +133,10 @@ load target material Materials/Iron.dat
 Printing output to iron_u.dat
 Running alphas:
 [===========================================================]100% 
+```
 ### Check
-#Mizukoshi code download
+Mizukoshi code download
+```
 >git clone https://github.com/mzks/neucbot_tutor.git                                                                                                
 Cloning into 'neucbot_tutor'...
 remote: Counting objects: 11, done.
@@ -134,7 +148,7 @@ Unpacking objects: 100% (11/11), done.
 root [0] 
 Processing neucbot_tutor/show.C("iron_u.dat")...
 root [1] 
-
+```
 ### FAQ
 この程度の入力で本当に計算できているのですか?
 地下実験でよく来るα線はせいぜい数mmで 死ぬエネルギー領域 (数MeV)
@@ -152,6 +166,7 @@ Thesis
 Nuclear Instruments and Methods in Physics Research Section A: Accelerators, Spectrometers, Detectors and Associated Equipment Volume 875, 11 December 2017, Pages 57-64
 Radiogenic neutron yield calculations for low-background experiments - S. Westerdale *, P.D. Meyers
 ### Materials - Example
+```
 >cat Chains/U238Chain.dat                                                                                                                            U238 100
 U234 100
 Th230 100
@@ -165,7 +180,9 @@ Po214 99.976
 Pb210 0.0000019
 Bi210 0.00013
 Po210 99.99987
+```
 ### Chains - Example
+```
 >cat Materials/RockKam.dat                                                                                                                          
 h   0  0.6
 c   0  0.3
@@ -180,4 +197,4 @@ ca  0  1.8
 ti  0  0.1
 mn  0  0.0
 fe  0  1.0
-
+```
