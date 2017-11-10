@@ -9,6 +9,8 @@
 ## 資料
 [Virsion1.0](./neucbot_tutor.pdf "virsion1.0")
 
+準備の詳細は[こちら](./Preparation.md "準備詳細")
+
 ## 内容
 
 NeuCBOT tutorial
